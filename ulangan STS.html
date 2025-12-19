@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project SAS</title>
+</head>
+<body>
+<script>
+		let JumlahPembeli = 2;
+		let Pembeli = [];
+		let HargaBuku = 5000; 
+    
+    for (let i = 1; i <= JumlahPembeli; i++) {
+    
+        let Nama = prompt(`Pembeli ke-${i}\n Masukkan Nama:`);
+        let JumlahBuku = parseInt(prompt(" Masukkan Jumlah Buku: "));
+        
+      
+        let TotalSebelumDiskon = JumlahBuku * HargaBuku;
+        let Diskon = 0;
+        let PersenDiskon = 0;
+       
+
+	   if (JumlahBuku <= 100) {
+    PersenDiskon = 0; 
+    Diskon = 0;
+	
+	} else if (JumlahBuku <= 200) {
+    
+    let Diskon100Pertama =  HargaBuku * 0.05;
+    let SisaBuku = JumlahBuku - 100;
+    let DiskonSisa = SisaBuku *  HargaBuku * 0.15;
+    Diskon = Diskon100Pertama + DiskonSisa;
+    PersenDiskon = (Diskon / TotalSebelumDiskon) * 100; 
+	} else {
+  
+    let Diskon100Pertama = 100 * HargaBuku * 0.07;   
+	let Diskon100Kedua   = 100 * HargaBuku * 0.17;   
+	let SisaBuku = JumlahBuku - 200;
+	let DiskonSisa = SisaBuku * HargaBuku * 0.27;    
+	Diskon = Diskon100Pertama + Diskon100Kedua + DiskonSisa;
+	}
+        
+        let TotalSetelahDiskon = TotalSebelumDiskon - Diskon;
+        
+       
+        let DataPembeli = {
+            Nama: Nama,
+            JumlahBuku: JumlahBuku,
+            TotalSetelahDiskon: TotalSetelahDiskon  
+        };
+        Pembeli.push(DataPembeli);
+        
+        
+        console.log(`Nama: ${Nama}`);
+        console.log(`Jumlah Buku: ${JumlahBuku}`);
+        console.log(`Total Setelah Diskon: Rp ${TotalSetelahDiskon.toLocaleString('id-ID')}`);
+    }
+    
+    console.log(Pembeli);
+    
+    let TotalPenjualan = Pembeli.reduce((sum, p) => sum + p.TotalSetelahDiskon, 0);
+    console.log(`Total Pembeli: ${JumlahPembeli}`);
+    console.log(`Total Penjualan: Rp ${TotalPenjualan.toLocaleString('id-ID')}`);
+</script>
+</body>
+</html>
+
+
